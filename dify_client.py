@@ -1,6 +1,6 @@
 import logging
+
 import requests
-import pandas as pd
 
 logger = logging.getLogger(__name__)
 
@@ -13,24 +13,28 @@ class DifyClient:
             "Content-Type": "application/json",
         }
 
-    def list_datasets(self, page: int = 1, limit: int = 200, write_to_csv: bool = False) -> dict:
+    def list_datasets(self, page: int = 1, limit: int = 200) -> list[dict]:
         url = f"{self.base_url}/datasets?page={page}&limit={limit}"
         logger.debug(f"GET {url}")
         resp = requests.get(url, headers=self._headers)
         resp.raise_for_status()
-        if write_to_csv:
-            df = pd.DataFrame(resp.json()['data'])[['id', 'name']]
-            df.to_csv(r'output/bases.csv', index=False, encoding='utf-8-sig')
-        return resp.json()
+        return resp.json().get("data", [])
+
+    def list_datasets_to_csv(self, output_path: str, page: int = 1, limit: int = 200) -> None:
+        import pandas as pd
+
+        data = self.list_datasets(page=page, limit=limit)
+        df = pd.DataFrame(data)[["id", "name"]]
+        df.to_csv(output_path, index=False, encoding="utf-8-sig")
+        logger.info(f"Saved {len(df)} datasets to {output_path}")
 
     def retrieve(
-            self,
-            dataset_id: str,
-            query: str,
-            top_k: int = 8,
-            score_threshold: float = 0.0,
+        self,
+        dataset_id: str,
+        query: str,
+        top_k: int = 8,
+        score_threshold: float = 0.0,
     ) -> list[str]:
-        """查询知识库，返回匹配的文本片段列表。"""
         url = f"{self.base_url}/datasets/{dataset_id}/retrieve"
         payload = {
             "query": query,
@@ -53,8 +57,3 @@ class DifyClient:
         contents = [r["segment"]["content"] for r in records]
         logger.debug(f"Retrieved {len(contents)} segments from dataset={dataset_id}")
         return contents
-
-
-if __name__ == '__main__':
-    dc = DifyClient(base_url="http://localhost/v1", api_key="dataset-7VtsUK0qwzMPXv4cNUJL80bm")
-    bases = dc.list_datasets(write_to_csv=True)
