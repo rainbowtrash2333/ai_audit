@@ -1,0 +1,26 @@
+ollama:
+  model: "deepseek-r1:7b"
+  # 配置多个 Ollama 服务器，concurrency 表示每台服务器允许的并发请求数
+  servers:
+    - url: "http://localhost:11434"
+      concurrency: 1
+    # - url: "http://192.168.1.100:11434"
+    #   concurrency: 2
+  timeout: 800  # 单次请求超时秒数
+
+dify:
+  api_key: "dataset-7VtsUK0qwzMPXv4cNUJL80bm"
+  base_url: "http://localhost:88/v1"
+  top_k: 6
+  score_threshold: 0.2
+
+data:
+  audit_prompts: "./data/audit_prompts.xlsx"
+  projects: "./data/projects.xlsx"
+  output: "./output/processed_audit.xlsx"
+
+logging:
+  level: "DEBUG"             # DEBUG / INFO / WARNING / ERROR
+  file: "./logs/auto_dify.log"
+  max_bytes: 10485760       # 10 MB
+  backup_count: 5
