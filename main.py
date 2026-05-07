@@ -114,7 +114,7 @@ def _ollama_consumer(
 
 def run_pipeline(config: AppConfig) -> None:
     log = logging.getLogger(__name__)
-    log.info("=== auto-dify started ===")
+    log.info("=== AI 审计 started ===")
 
     pool = OllamaPool(
         servers=config.ollama.servers,

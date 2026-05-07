@@ -21,6 +21,6 @@ data:
 
 logging:
   level: "DEBUG"             # DEBUG / INFO / WARNING / ERROR
-  file: "./logs/auto_dify.log"
+  file: "./logs/ai_audit.log"
   max_bytes: 10485760       # 10 MB
   backup_count: 5

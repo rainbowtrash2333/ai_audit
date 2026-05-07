@@ -74,7 +74,7 @@ class DataConfig:
 @dataclass
 class LoggingConfig:
     level: str = "INFO"
-    file: str = "./logs/auto_dify.log"
+    file: str = "./logs/ai_audit.log"
     max_bytes: int = 10 * 1024 * 1024
     backup_count: int = 5
 
